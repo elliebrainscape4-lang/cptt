@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacology Quiz Game</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #161828;
+    --surface2: #1e2035;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --purple: #7c6df5;
+    --purple-light: #a99bff;
+    --purple-dim: rgba(124,109,245,0.15);
+    --teal: #2dd4a4;
+    --teal-dim: rgba(45,212,164,0.12);
+    --red: #f25c6e;
+    --red-dim: rgba(242,92,110,0.12);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.12);
+    --text: #e8e6f0;
+    --text2: #9490b0;
+    --text3: #5e5a78;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Sora', sans-serif;
+    --radius: 12px;
+    --radius-lg: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Layout ── */
+  .shell {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .logo-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--purple-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .logo-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 5px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 30px;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+
+  .stat-chip .val {
+    color: var(--purple-light);
+    font-weight: 500;
+  }
+
+  /* ── Mode tabs ── */
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .mode-btn {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .mode-btn:hover { background: var(--surface2); color: var(--text); }
+
+  .mode-btn.active {
+    background: var(--purple-dim);
+    border-color: var(--purple);
+    color: var(--purple-light);
+  }
+
+  /* ── Category pills ── */
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 4px;
+  }
+
+  .cat-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .cat-btn:hover { color: var(--text2); border-color: rgba(255,255,255,0.2); }
+
+  .cat-btn.active {
+    background: var(--teal-dim);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* ── Progress bar ── */
+  .progress-track {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    margin-bottom: 1.75rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple), var(--teal));
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .q-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cat-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple-light);
+    flex-shrink: 0;
+  }
+
+  .q-text {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .drug-name {
+    font-family: var(--mono);
+    color: var(--purple-light);
+    font-size: 16px;
+  }
+
+  /* ── Options ── */
+  .options {
+    display: grid;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border2);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: rgba(124,109,245,0.5);
+    background: rgba(124,109,245,0.08);
+  }
+
+  .opt-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    padding: 2px 6px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .opt-btn.correct {
+    background: var(--teal-dim);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .opt-btn.correct .opt-letter { border-color: var(--teal); color: var(--teal); }
+
+  .opt-btn.wrong {
+    background: var(--red-dim);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .opt-btn.wrong .opt-letter { border-color: var(--red); color: var(--red); }
+
+  .opt-btn.reveal {
+    background: var(--teal-dim);
+    border-color: rgba(45,212,164,0.3);
+    color: rgba(45,212,164,0.6);
+  }
+
+  /* ── Feedback ── */
+  .feedback {
+    margin-top: 1rem;
+    padding: 13px 16px;
+    border-radius: var(--radius);
+    font-size: 13.5px;
+    line-height: 1.6;
+    border: 1px solid;
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+
+  .feedback.correct {
+    background: var(--teal-dim);
+    border-color: rgba(45,212,164,0.3);
+    color: var(--teal);
+  }
+
+  .feedback.wrong {
+    background: var(--red-dim);
+    border-color: rgba(242,92,110,0.3);
+    color: #f9a0aa;
+  }
+
+  /* ── Next button ── */
+  .next-btn {
+    margin-top: 1.25rem;
+    padding: 11px 28px;
+    border-radius: 30px;
+    border: 1px solid var(--purple);
+    background: var(--purple-dim);
+    color: var(--purple-light);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: none;
+  }
+
+  .next-btn.show { display: inline-block; }
+  .next-btn:hover { background: rgba(124,109,245,0.25); }
+
+  /* ── Flashcard ── */
+  .flashcard-wrap {
+    perspective: 1200px;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    min-height: 240px;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .flashcard-inner.flipped { transform: rotateY(180deg); }
+
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    min-height: 240px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid var(--border);
+  }
+
+  .fc-front { background: var(--surface); }
+
+  .fc-back {
+    background: var(--surface2);
+    border-color: rgba(124,109,245,0.2);
+    transform: rotateY(180deg);
+  }
+
+  .fc-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .fc-front .fc-label { color: var(--purple-light); }
+
+  .fc-main {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .fc-back-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text2);
+  }
+
+  .fc-hint {
+    margin-top: 1rem;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--mono);
+  }
+
+  .fc-nav {
+    display: flex;
+    gap: 8px;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .fc-nav-btn {
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text2);
+    font-family: var(--sans);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .fc-nav-btn:hover { background: var(--surface2); }
+
+  .fc-nav-btn.knew {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-dim);
+  }
+
+  .fc-nav-btn.didnt {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-dim);
+  }
+
+  /* ── Typing mode ── */
+  .type-input-wrap {
+    display: flex;
+    gap: 8px;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .type-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 11px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .type-input:focus { border-color: var(--purple); }
+
+  .type-input.correct-input { border-color: var(--teal); color: var(--teal); }
+  .type-input.wrong-input { border-color: var(--red); color: var(--red); }
+
+  .submit-btn {
+    padding: 11px 22px;
+    border-radius: var(--radius);
+    border: 1px solid var(--purple);
+    background: var(--purple-dim);
+    color: var(--purple-light);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .submit-btn:hover { background: rgba(124,109,245,0.25); }
+
+  /* ── Results screen ── */
+  .results {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .results-emoji { font-size: 48px; margin-bottom: 1rem; }
+
+  .results-score {
+    font-size: 64px;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: var(--purple-light);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .results-label {
+    font-size: 16px;
+    color: var(--text2);
+    margin-bottom: 2rem;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+  }
+
+  .rg-cell {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 0.5rem;
+    text-align: center;
+  }
+
+  .rg-num {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .rg-lbl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .rg-num.green { color: var(--teal); }
+  .rg-num.red { color: var(--red); }
+  .rg-num.purple { color: var(--purple-light); }
+
+  .restart-btn {
+    padding: 12px 32px;
+    border-radius: 30px;
+    border: 1px solid var(--purple);
+    background: var(--purple-dim);
+    color: var(--purple-light);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .restart-btn:hover { background: rgba(124,109,245,0.3); }
+
+  /* ── Responsive ── */
+  @media (max-width: 480px) {
+    .results-grid { grid-template-columns: repeat(3, 1fr); }
+    .q-text { font-size: 15px; }
+    .card { padding: 1.25rem; }
+    .fc-face { padding: 1.25rem; }
+    .results-score { font-size: 52px; }
+  }
+
+  /* ── Streak flash ── */
+  @keyframes streakPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+  .streak-pop { animation: streakPop 0.3s ease; }
+
+  /* ── Subtle entrance ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card, .flashcard-wrap { animation: fadeUp 0.25s ease; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="header">
+    <div class="logo">
+      <span class="logo-tag">Pharmacology</span>
+      <span class="logo-title">Drug Quiz</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip">Score <span class="val" id="score">0</span></div>
+      <div class="stat-chip">Streak <span class="val" id="streak">0</span></div>
+      <div class="stat-chip"><span class="val" id="qnum">0</span>/<span class="val" id="qtot">0</span></div>
+    </div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-btn active" onclick="setMode('quiz')">Multiple choice</button>
+    <button class="mode-btn" onclick="setMode('flash')">Flashcards</button>
+    <button class="mode-btn" onclick="setMode('type')">Fill in blank</button>
+  </div>
+
+  <div class="filter-row">
+    <span class="filter-label">Focus:</span>
+    <button class="cat-btn active" onclick="setCat('all',this)">All</button>
+    <button class="cat-btn" onclick="setCat('moa',this)">Mechanism</button>
+    <button class="cat-btn" onclick="setCat('indication',this)">Indications</button>
+    <button class="cat-btn" onclick="setCat('adr',this)">Side effects</button>
+    <button class="cat-btn" onclick="setCat('ddi',this)">Interactions</button>
+    <button class="cat-btn" onclick="setCat('ci',this)">Contraindications</button>
+    <button class="cat-btn" onclick="setCat('examples',this)">Drug names</button>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress" style="width:0%"></div>
+  </div>
+
+  <div id="game"></div>
+
+</div>
+
+<script>
+const DRUGS = [
+  { class:"ACE inhibitors", examples:"Lisinopril, Ramipril",
+    indication:"Hypertension, heart failure, post-MI prophylaxis",
+    moa:"Inhibits ACE, blocking conversion of angiotensin I to angiotensin II. Causes vasodilation, reduces aldosterone and ADH, potentiates bradykinin via NOS/NO and PGI2",
+    adr:"Dry cough (bradykinin), hypotension, hyperkalaemia, angioedema, renal failure",
+    ddi:"K+-raising drugs, NSAIDs, other antihypertensives",
+    ci:"Renal artery stenosis, AKD, pregnancy, idiopathic angioedema" },
+
+  { class:"ARBs (Angiotensin II receptor antagonists)", examples:"Candesartan, Losartan",
+    indication:"Hypertension, heart failure, CKD/diabetic kidney disease, post-MI",
+    moa:"Selectively block AT1 receptor, preventing angiotensin II vasoconstriction and aldosterone/ADH release. More effective than ACEi as also blocks chymase-produced angiotensin II",
+    adr:"Hypotension, hyperkalaemia, renal failure",
+    ddi:"K+-raising drugs, NSAIDs",
+    ci:"Renal artery stenosis, AKD, pregnancy, caution with CKD" },
+
+  { class:"Dihydropyridine CCBs", examples:"Amlodipine, Nifedipine, Nimodipine",
+    indication:"Hypertension, angina",
+    moa:"Block L-type voltage-gated Ca²⁺ channels in vascular smooth muscle. Arteriolar vasodilation reduces peripheral vascular resistance and BP. Primarily acts on vessels rather than heart",
+    adr:"Peripheral oedema, ankle swelling, flushing, headaches, palpitations (compensatory tachycardia)",
+    ddi:"Amlodipine inhibits CYP3A4 — do not combine with simvastatin (raises statin levels)",
+    ci:"Unstable angina, severe aortic stenosis" },
+
+  { class:"Non-dihydropyridine CCBs — Verapamil (phenylalkylamine)", examples:"Verapamil",
+    indication:"Supraventricular arrhythmias, angina, hypertension",
+    moa:"Class IV antiarrhythmic. Blocks Ca²⁺ channels in cardiac and smooth muscle. Depresses SA node and slows AV conduction — negative inotropy and chronotropy",
+    adr:"Constipation, bradycardia (IV), heart block, cardiac failure",
+    ddi:"Beta blockers (specialist only — risk of asystole), other antiarrhythmics/antihypertensives",
+    ci:"LV dysfunction, AV nodal conduction delay, acute porphyrias" },
+
+  { class:"Non-dihydropyridine CCBs — Diltiazem (benzothiazepine)", examples:"Diltiazem",
+    indication:"Angina, hypertension, antiarrhythmic",
+    moa:"Blocks LTCCs in cardiac muscle and AV node. Decreases Ca²⁺ influx, negative chronotropy and inotropy. Less potent than verapamil",
+    adr:"Abdominal pain, hypotension, headache, palpitations",
+    ddi:"Other antihypertensives and antiarrhythmics",
+    ci:"Acute porphyrias, heart failure, LV failure, AV nodal conduction delay, bradycardia" },
+
+  { class:"Thiazide and thiazide-like diuretics", examples:"Bendroflumethiazide, Indapamide",
+    indication:"Oedema, hypertension, heart failure",
+    moa:"Inhibit Na⁺/Cl⁻ cotransporter in DCT, reducing Na⁺ and H₂O reabsorption and increasing urine output",
+    adr:"Hypokalaemia, hyponatraemia, hyperuricaemia/gout, arrhythmia, hyperglycaemia (esp. with beta blockers), male impotence, raised cholesterol",
+    ddi:"NSAIDs, K⁺-lowering drugs (e.g. loop diuretics) — monitor electrolytes",
+    ci:"Addison's disease, hypercalcaemia, hyponatraemia, gout, hypokalaemia" },
+
+  { class:"Aldosterone receptor antagonists (K⁺ sparing)", examples:"Eplerenone, Spironolactone",
+    indication:"Ascites, chronic heart failure, primary hyperaldosteronism, resistant hypertension (step 4)",
+    moa:"Block aldosterone receptors in DCT/CD. Decrease ENaC expression and Na⁺/K⁺-ATPase, reducing Na⁺ reabsorption and K⁺ excretion (potassium sparing)",
+    adr:"Hyperkalaemia, menstrual irregularity (spironolactone), gynaecomastia, SCARs",
+    ddi:"K⁺-raising drugs, some hormone chemotherapy agents",
+    ci:"Hyperkalaemia, Addison's disease" },
+
+  { class:"Loop diuretics", examples:"Bumetanide, Furosemide",
+    indication:"Acute pulmonary oedema, CHF fluid overload, nephrotic syndrome",
+    moa:"Inhibit NKCC cotransporter on ascending loop of Henle, reducing Na⁺ and H₂O reabsorption. Also directly dilate venous capacitance vessels, reducing preload",
+    adr:"Dehydration, hypotension, hypokalaemia, hyponatraemia, hyperuricaemia, arrhythmia, tinnitus, hearing loss",
+    ddi:"Aminoglycosides (oto/nephrotoxicity), digoxin (hypokalaemia sensitises heart), lithium toxicity",
+    ci:"Hypovolaemia, hypokalaemia, hyponatraemia, gout, hepatic encephalopathy" },
+
+  { class:"Potassium-sparing diuretics (ENaC blockers)", examples:"Amiloride",
+    indication:"Adjunct to loop or thiazide in CHF to limit K⁺ excretion, oedema",
+    moa:"Blocks ENaC channels, reducing Na⁺ reabsorption in DCT and CD, reducing K⁺ excretion and increasing water excretion",
+    adr:"Hyperkalaemia (more common in renal disease), potential arrhythmia",
+    ddi:"Other K⁺-sparing drugs, ACEi, ARBs",
+    ci:"Addison's disease, anuria, hyperkalaemia" },
+
+  { class:"Statins (HMG-CoA reductase inhibitors)", examples:"Atorvastatin, Rosuvastatin, Simvastatin",
+    indication:"Hypercholesterolaemia, primary/secondary CVS prevention",
+    moa:"Competitive inhibition of HMG-CoA reductase (rate-controlling enzyme in cholesterol synthesis). Upregulates hepatic LDL receptors, increases LDL clearance. Anti-inflammatory, plaque-stabilising, antioxidant effects",
+    adr:"GI disturbance, headache, myalgia (dose-related), rarely rhabdomyolysis, raised liver enzymes",
+    ddi:"CYP3A4 inhibitors (amiodarone, diltiazem, macrolides, amlodipine) raise statin levels. Withhold statin during macrolide antibiotic course",
+    ci:"Renal or hepatic impairment, pregnancy, breastfeeding" },
+
+  { class:"Fibrates (fibric acid derivatives)", examples:"Fenofibrate",
+    indication:"Severe/mixed hyperlipidaemia — adjunct or when statin contraindicated",
+    moa:"Activate PPARα nuclear transcription factor, increasing lipoprotein lipase expression, raising triglyceride clearance and HDL levels",
+    adr:"GI upset, myositis, cholelithiasis",
+    ddi:"Warfarin (potentiates anticoagulation — monitor INR). Photosensitivity possible",
+    ci:"Photosensitivity, gallbladder disease" },
+
+  { class:"Cholesterol absorption inhibitors", examples:"Ezetimibe",
+    indication:"Hypercholesterolaemia, CVS prevention (adjunct with statin or bempedoic acid)",
+    moa:"Inhibit NPC1L1 transporter at brush border of small intestine, reducing dietary cholesterol absorption. Upregulates hepatic LDL receptors, reducing total cholesterol",
+    adr:"Abdominal pain, GI upset, angioedema",
+    ddi:"Ciclosporin (mutual toxicity risk), fibrates (gallstones risk)",
+    ci:"Hepatic failure" },
+
+  { class:"Bempedoic acid (ATP-citrate lyase inhibitor)", examples:"Bempedoic acid",
+    indication:"Primary hypercholesterolaemia or mixed dyslipidaemia when statin unsuitable (with ezetimibe)",
+    moa:"Prodrug activated almost exclusively in liver (not muscle). Inhibits ATP-citrate lyase — an early step in cholesterol synthesis upstream of statins. Liver upregulates LDL receptors",
+    adr:"Fewer muscle ADRs vs statin, hyperuricaemia, anaemia, extremity pain",
+    ddi:"Slows excretion of some drugs including statins",
+    ci:"Pregnancy, breastfeeding" },
+
+  { class:"PCSK9 inhibitors (monoclonal antibodies)", examples:"Alirocumab, Evolocumab",
+    indication:"Familial hypercholesterolaemia, atherosclerotic CVD — with other lipid therapies or alone if statin not tolerated",
+    moa:"Bind and inactivate PCSK9, preventing it from directing LDL receptors to degradation. More LDL receptors are recycled on liver cells, greatly increasing LDL clearance",
+    adr:"Nasal complaints, oropharyngeal pain, pulmonary reactions, skin reactions",
+    ddi:"Very few drug interactions",
+    ci:"Previous allergy" },
+
+  { class:"PCSK9 inhibitors — siRNA", examples:"Inclisiran",
+    indication:"Familial hypercholesterolaemia or atherosclerotic CVD",
+    moa:"siRNA inhibits hepatic translation of PCSK9, so less PCSK9 is produced (vs mAbs which block its action). Twice-yearly subcutaneous injection",
+    adr:"Occasionally redness at injection site",
+    ddi:"Very few",
+    ci:"Previous allergy" },
+
+  { class:"ARNI (Angiotensin receptor-neprilysin inhibitor)", examples:"Sacubitril/valsartan",
+    indication:"Symptomatic HFrEF, hereditary/idiopathic angioedema",
+    moa:"Sacubitril inhibits neprilysin, preventing breakdown of ANP/BNP/bradykinin → vasodilation, natriuresis, diuresis. Valsartan blocks AT1 receptor, countering the unwanted rise in angiotensin II from neprilysin inhibition",
+    adr:"Hypotension, hyperkalaemia, dizziness, syncope, vertigo, hypoglycaemia",
+    ddi:"Cannot combine with ACEi or ARB",
+    ci:"Angioedema history, concurrent ACEi/ARB" },
+
+  { class:"Metformin (Biguanide)", examples:"Metformin",
+    indication:"Type 2 diabetes — first line; suppresses appetite limiting weight gain",
+    moa:"Decreases hepatic glucose production by inhibiting gluconeogenesis. Reduced hypoglycaemia risk as some gluconeogenic activity remains",
+    adr:"GI upset, nausea, vomiting, diarrhoea",
+    ddi:"ACEi, diuretics, NSAIDs, drugs impairing renal function",
+    ci:"Stop if eGFR <30 mL/min, alcohol intoxication" },
+
+  { class:"Sulfonylureas", examples:"Gliclazide",
+    indication:"Type 2 diabetes",
+    moa:"Stimulate beta-cell insulin secretion by blocking ATP-sensitive K⁺ channels → membrane depolarisation → VGCC opening → Ca²⁺ influx → insulin release. Requires residual pancreatic function",
+    adr:"GI upset, hypoglycaemia (acts independently of blood glucose), weight gain",
+    ddi:"Other hypoglycaemics; loop/thiazide diuretics raise glucose and reduce SU action",
+    ci:"Hepatic/renal disease, high hypoglycaemia risk" },
+
+  { class:"DPP-4 inhibitors (Gliptins)", examples:"Linagliptin, Sitagliptin",
+    indication:"Type 2 diabetes",
+    moa:"Inhibit DPP-4, preventing incretin degradation → increased plasma incretin → glucose-dependent postprandial insulin release. Do not stimulate insulin at normal glucose so lower hypoglycaemia risk. Appetite-suppressing — weight neutral",
+    adr:"GI upset, small pancreatitis risk",
+    ddi:"Other hypoglycaemics; glucose-raising drugs (steroids, thiazides) oppose action",
+    ci:"Avoid in pregnancy, history of pancreatitis, moderate renal impairment" },
+
+  { class:"GLP-1 receptor agonists (Incretin mimetics)", examples:"Exenatide, Liraglutide, Semaglutide",
+    indication:"Type 2 diabetes (often 3rd line or earlier in high CVD risk), weight management",
+    moa:"Activate GLP-1 receptor → glucose-dependent insulin synthesis from beta cells. Resistant to DPP-4 degradation. Promote satiety and significant weight loss. Subcutaneous injection",
+    adr:"GI upset, decreased appetite, weight loss",
+    ddi:"Other hypoglycaemic agents",
+    ci:"Renal impairment" },
+
+  { class:"SGLT2 inhibitors (Gliflozins)", examples:"Dapagliflozin, Empagliflozin",
+    indication:"Type 2 diabetes (add-on, especially CVD risk); heart failure; CKD",
+    moa:"Competitively and reversibly inhibit SGLT-2 in proximal convoluted tubule, reducing glucose reabsorption and increasing urinary glucose excretion. Low hypoglycaemia risk, modest weight loss",
+    adr:"UTI, genital infections, thirst, polyuria",
+    ddi:"Antihypertensives, other hypoglycaemics",
+    ci:"Elderly/frail, hypovolaemia (risk of hypotension)" },
+
+  { class:"Thiazolidinediones (TZDs)", examples:"Pioglitazone",
+    indication:"Type 2 diabetes (less frequently used)",
+    moa:"Activates PPARγ nuclear receptor, altering gene transcription to increase insulin sensitivity in muscle and adipose tissue and decrease hepatic glucose output. Slow onset — clinical benefit takes 6–8 weeks",
+    adr:"GI upset, fluid retention, small increased bladder cancer risk, weight gain",
+    ddi:"Other hypoglycaemic agents",
+    ci:"Heart failure (fluid retention)" },
+
+  { class:"Aspirin (COX inhibitor / antiplatelet)", examples:"Aspirin 75mg (antiplatelet), 300mg (ACS loading)",
+    indication:"ACS and stroke secondary prevention (75mg); post-PCI stent; 300mg loading in ACS",
+    moa:"Irreversibly inhibits COX-1, reducing TXA2 synthesis. Platelets lack a nucleus and cannot replace COX enzymes, leading to prolonged antiplatelet effect. Higher doses also inhibit endothelial prostacyclin/PGI2",
+    adr:"GI irritation, GI bleeding, peptic ulcer, haemorrhage, hypersensitivity",
+    ddi:"Other antiplatelet/anticoagulants (additive/synergistic). COX-1 polymorphisms reduce efficacy",
+    ci:"Reye's syndrome (avoid <16 yrs), hypersensitivity, 3rd trimester pregnancy (higher doses)" },
+
+  { class:"P2Y12 / ADP receptor antagonists", examples:"Clopidogrel, Prasugrel, Ticagrelor, Cangrelor",
+    indication:"Dual antiplatelet therapy (DAPT), ischaemic stroke/TIA, post-stent",
+    moa:"Inhibit ADP binding to P2Y12 receptor, blocking GPIIb/IIIa activation. Clopidogrel and prasugrel are irreversible prodrugs (hepatic activation). Ticagrelor is a reversible allosteric inhibitor with faster onset",
+    adr:"Bleeding, GI upset (dyspepsia, diarrhoea), rarely thrombocytopenia",
+    ddi:"Clopidogrel requires CYP2C19 — avoid omeprazole, ciprofloxacin, some SSRIs. Stop 5–7 days before surgery",
+    ci:"High bleed risk, renal/hepatic impairment" },
+
+  { class:"Dipyridamole (phosphodiesterase inhibitor)", examples:"Dipyridamole (modified release for stroke)",
+    indication:"Secondary prevention of ischaemic stroke/TIA; thromboembolism after valve replacement",
+    moa:"Inhibits cellular reuptake of adenosine → raised adenosine levels inhibit platelet aggregation via A2 receptors. Also inhibits phosphodiesterase, preventing cAMP degradation → decreased platelet activation and vasodilation",
+    adr:"Vomiting/diarrhoea, dizziness",
+    ddi:"Antiplatelet/anticoagulants; adenosine (blocks cellular uptake — increases potency)",
+    ci:"Active bleeding/high bleeding risk, unstable angina, hypotension/fall risk" },
+
+  { class:"Glycoprotein IIb/IIIa inhibitors", examples:"Abciximab",
+    indication:"High-risk percutaneous transluminal coronary angioplasty (specialist use)",
+    moa:"Block GPIIb/IIIa receptors, preventing fibrinogen and von Willebrand factor binding — inhibits the final common pathway of platelet aggregation. Given IV, very potent",
+    adr:"Significant bleeding risk (dose adjusted for body weight)",
+    ddi:"Caution with other antiplatelet/anticoagulant drugs",
+    ci:"Active bleeding, thrombocytopenia, recent surgery/trauma, recent haemorrhagic stroke" },
+
+  { class:"Fibrinolytics (thrombolytics)", examples:"Alteplase, Tenecteplase",
+    indication:"PE; acute ischaemic stroke (time-dependent); STEMI (where primary PCI unavailable)",
+    moa:"Cleave plasminogen to plasmin, which dissolves the fibrin meshwork of thrombus. IV bolus then infusion",
+    adr:"Significant bleeding risk",
+    ddi:"Antiplatelets and anticoagulants",
+    ci:"Recent delivery, active bleeding" },
+
+  { class:"Warfarin (Vitamin K antagonist)", examples:"Warfarin",
+    indication:"VTE, PE/DVT, AF (where DOAC unsuitable), mechanical heart valve, antiphospholipid syndrome",
+    moa:"Competitive inhibition of VKOR (vitamin K epoxide reductase), blocking activation of vitamin K–dependent clotting factors II, VII, IX, X. Delayed onset as pre-existing factors must degrade. Dosed by INR",
+    adr:"Bleeding (epistaxis, spontaneous retroperitoneal), teratogenic — avoid in pregnancy",
+    ddi:"Huge DDI list. CYP2C9 inhibitors raise INR (amiodarone, clopidogrel, metronidazole, alcohol). CYP inducers lower INR (rifampicin, phenytoin, carbamazepine, St John's Wort)",
+    ci:"Pregnancy (teratogenic), haemorrhagic stroke" },
+
+  { class:"DOACs / NOACs", examples:"Apixaban, Edoxaban, Rivaroxaban (Xa inhibitors); Dabigatran (IIa inhibitor)",
+    indication:"Stroke prevention in AF, VTE treatment",
+    moa:"Xa inhibitors directly inhibit both free and bound Factor Xa without affecting thrombin. Dabigatran is a direct competitive thrombin (IIa) inhibitor targeting both circulating and clot-bound thrombin. Minimal monitoring required",
+    adr:"Bleeding, anaemia, skin reactions. Apixaban has best side effect profile",
+    ddi:"CYP inducers (carbamazepine, rifampicin) reduce levels; macrolides increase levels; bleed risk with other antithrombotics",
+    ci:"Dabigatran: CrCl <30 mL/min. Others: very low CrCl. Avoid in pregnancy/breastfeeding" },
+
+  { class:"Low molecular weight heparins (LMWH)", examples:"Dalteparin, Enoxaparin, Fondaparinux",
+    indication:"VTE prevention/treatment, perioperative prophylaxis, ACS with DAPT",
+    moa:"Inhibit Factor Xa via antithrombin III enhancement. More predictable response than UFH (less binding to plasma proteins/macrophages). Fondaparinux is a synthetic pentasaccharide selectively inhibiting Xa via ATIII",
+    adr:"Bruising, bleeding, heparin-induced thrombocytopenia (HIT), osteoporosis (rare), hyperkalaemia",
+    ddi:"Other antithrombotic drugs, ACEi/ARBs, K⁺-sparing diuretics",
+    ci:"Clotting disorders, GI ulcer, renal impairment" },
+
+  { class:"Beta blockers (beta adrenoceptor blockers)", examples:"Bisoprolol, Metoprolol, Labetalol",
+    indication:"Tachyarrhythmias, AV re-entry, AF rate control, resistant hypertension, heart failure",
+    moa:"Block β-adrenergic receptors, reducing SA/AV node depolarisation rate and conduction velocity. Decrease cardiac output and renin secretion. Cardioselective β1 blockers have fewer pulmonary ADRs",
+    adr:"Hypotension, bronchospasm, masks hypoglycaemia tachycardia (dangerous in insulin-treated diabetics), impotence, Raynaud's, lethargy, heart block",
+    ddi:"Beta agonists (opposing actions); verapamil/diltiazem only with cardiologist supervision (risk of asystole)",
+    ci:"Asthma, COPD, acute decompensated heart failure, partial AV block, severe bradycardia, haemodynamic instability" },
+
+  { class:"Class IB antiarrhythmic — Na⁺ channel blocker", examples:"Lidocaine (IV), Mexiletine (oral)",
+    indication:"Ventricular tachyarrhythmias",
+    moa:"Low affinity for Na⁺ channels in healthy tissue; higher affinity for inactive/open channels in ischaemic tissue. State- and use-dependent — greater block at higher heart rates. Decreases action potential duration and effective refractory period",
+    adr:"CNS effects (drowsiness, dizziness), N/V, hypersensitivity. Metabolites can cause seizures",
+    ddi:"CYP inhibitors increase lidocaine levels and toxicity. CYP inducers decrease effectiveness",
+    ci:"Hepatic disease" },
+
+  { class:"Class IC antiarrhythmic — Na⁺ channel blocker", examples:"Flecainide",
+    indication:"Supraventricular tachyarrhythmias, paroxysmal AF (pill-in-the-pocket)",
+    moa:"Na⁺ channel blockade — slows impulse conduction in phase 0 depolarisation. Decreases automaticity, increases QRS duration",
+    adr:"Dizziness, lethargy, increased ventricular response to SVT",
+    ddi:"Beta blockers (caution with chronic flecainide); pacing threshold increased",
+    ci:"Ischaemic heart disease, myocardial infarction, LV dysfunction; not for patients with pacemakers (pacing threshold raised)" },
+
+  { class:"Class II antiarrhythmic — Beta blockers", examples:"Bisoprolol, Metoprolol",
+    indication:"Sinus/catecholamine tachycardia, AV re-entry, AF ventricular rate control",
+    moa:"Beta receptor antagonists reducing spontaneous depolarisation of SA/AV nodes and slowing conduction velocity by increasing effective refractory period. cAMP-mediated via Ca²⁺ and funny (If) current inhibition",
+    adr:"Hypotension, bronchospasm",
+    ddi:"Beta agonists, verapamil/diltiazem (specialist care only)",
+    ci:"Asthma, acute heart failure, partial AV block" },
+
+  { class:"Class III antiarrhythmic — K⁺ channel blocker", examples:"Amiodarone, Sotalol",
+    indication:"Many arrhythmias — broad antiarrhythmic activity",
+    moa:"Inhibits K⁺ channels, delaying repolarisation and extending effective refractory period. Amiodarone is also a multichannel blocker with Class II and IV actions. Very large volume of distribution; very long half-life (weeks)",
+    adr:"Pulmonary fibrosis, hypo/hyperthyroidism, photosensitivity, hepatitis",
+    ddi:"Amiodarone increases plasma levels of digoxin, warfarin, verapamil. Inhibits CYP3A4 and CYP2C9 — many interactions",
+    ci:"Active thyroid disease, heart block" },
+
+  { class:"Class IV antiarrhythmic — Ca²⁺ channel blockers", examples:"Verapamil, Diltiazem",
+    indication:"Ventricular rate control in SVT, conversion of AV re-entry pathways",
+    moa:"Block Ca²⁺ channels, slowing action potential conduction through AV node. Suppress non-SA pacemaker activity",
+    adr:"Constipation (verapamil), bradycardia (IV), heart block",
+    ddi:"Beta blockers only by cardiologists. Other antihypertensives and antiarrhythmics",
+    ci:"Partial AV block, unstable angina, hypotension, systolic dysfunction" },
+
+  { class:"Class V — Adenosine", examples:"Adenosine",
+    indication:"Acute AVNRT and orthodromic AVRT (breaks re-entry circuit); diagnostic tool",
+    moa:"Hyperpolarises AVN cells via adenosine A1 receptors, decreasing Ca²⁺ entry and making AV node refractory. Little effect on ventricles. Extremely short half-life",
+    adr:"Bradycardia/asystole, sense of impending doom (brief but unpleasant). Half-life is very short",
+    ddi:"Dipyridamole blocks cellular reuptake → increases adenosine levels and potency",
+    ci:"Patients who won't tolerate transient bradycardia, bronchospasm in asthma/COPD" },
+
+  { class:"Class V — Ivabradine (If current blocker)", examples:"Ivabradine",
+    indication:"Sinus tachycardia in heart failure or angina where beta blockers have not worked",
+    moa:"Blocks If (funny) current at HCN channel in SA node, slowing SA node conduction without affecting BP",
+    adr:"Vision disturbance, headache, dizziness",
+    ddi:"Other antiarrhythmics causing bradycardia",
+    ci:"Acute coronary syndromes, low heart rate" },
+
+  { class:"Class V — Digoxin", examples:"Digoxin",
+    indication:"Symptomatic AF, atrial flutter, heart failure",
+    moa:"Cardiac glycoside. In AF: increases vagal tone — negative dromotropy, increased ERP and PR interval. In heart failure: inhibits Na⁺/K⁺-ATPase → positive inotropy",
+    adr:"Bradycardia, GI disturbance, confusion. Low therapeutic index — hypokalaemia increases toxicity risk",
+    ddi:"Diuretics causing hypokalaemia; amiodarone (inhibits P-glycoprotein, reduces clearance)",
+    ci:"Heart block, renal failure, hypokalaemia" },
+
+  { class:"Class V — Atropine (antimuscarinic)", examples:"Atropine",
+    indication:"Bradycardia caused by increased vagal tone",
+    moa:"Antimuscarinic — blocks M2 receptors, increasing SA node firing. Decreases ERP and PR/RR intervals, increases heart rate by inhibiting vagal effects",
+    adr:"Dry mouth, blurred vision, urinary retention, dizziness, headache, anxiety",
+    ddi:"Other antimuscarinic agents",
+    ci:"Urinary retention, glaucoma, GI obstruction" },
+
+  { class:"Systemic glucocorticoids / steroids", examples:"Prednisolone",
+    indication:"RA flares, autoimmune disease, vasculitis, SLE, bridging therapy",
+    moa:"Upregulate anti-inflammatory genes and downregulate pro-inflammatory genes. Reduce cytokine production and suppress immune cell activity",
+    adr:"Immunosuppression, osteoporosis, hyperglycaemia, weight gain, hypertension, adrenal suppression",
+    ddi:"CYP inducers reduce steroid levels. NSAIDs increase GI bleeding risk. Adjust insulin dose if diabetic",
+    ci:"Active infection, caution in diabetes, osteoporosis, peptic ulcer disease" },
+
+  { class:"Methotrexate (DMARD — DHFR inhibitor)", examples:"Methotrexate",
+    indication:"Gold standard for RA; malignancy, psoriasis, Crohn's, steroid-sparing",
+    moa:"Competitively and reversibly inhibits DHFR — 1000× greater affinity than folate. Inhibits synthesis of DNA, RNA, and proteins. Cytotoxic in S-phase. In RA, mainly increases anti-inflammatory adenosine and suppresses T-cell inflammation",
+    adr:"Mucositis, marrow suppression (folic acid supplementation helps), hepatitis/cirrhosis, pneumonitis, infection risk. Highly teratogenic",
+    ddi:"NSAIDs, trimethoprim (bone marrow suppression), drugs displacing protein binding",
+    ci:"Pregnancy, liver disease, renal impairment" },
+
+  { class:"Calcineurin inhibitors (DMARDs)", examples:"Ciclosporin, Tacrolimus",
+    indication:"Organ transplantation, psoriasis, atopic dermatitis",
+    moa:"Ciclosporin binds cyclophilin; tacrolimus binds FK-binding protein. Drug-protein complex inhibits calcineurin, preventing activation of transcription factors → reduced IL-2 and T-cell proliferation",
+    adr:"Renal toxicity — monitor BP and eGFR regularly",
+    ddi:"CYP inducers (carbamazepine, rifampicin) reduce levels. CYP inhibitors (azole antifungals, antivirals) raise levels. Multiple CYP450 interactions",
+    ci:"Renal impairment" },
+
+  { class:"Immunosuppressants — antiproliferative DMARDs", examples:"Mycophenolate mofetil, Cyclophosphamide",
+    indication:"Organ transplantation, lupus nephritis, vasculitis maintenance; lymphoma, leukaemia, solid cancers, Wegener's granulomatosis",
+    moa:"Mycophenolate: prodrug → inhibits inosine monophosphate dehydrogenase → impairs guanosine synthesis → B and T cell proliferation impaired. Cyclophosphamide: alkylating agent cross-linking DNA → suppresses T and B cell activity",
+    adr:"Cyclophosphamide: bladder cancer, lymphoma, leukaemia. Mycophenolate: N/V/D, myelosuppression (safer in lupus nephritis)",
+    ddi:"Other immunosuppressants; caution with live vaccines",
+    ci:"Pregnancy, active infection" },
+
+  { class:"Azathioprine (purine synthesis inhibitor DMARD)", examples:"Azathioprine",
+    indication:"SLE, vasculitis, IBD, steroid-sparing",
+    moa:"Inhibits synthesis of purines needed for DNA and RNA replication, suppressing T and B cell activity",
+    adr:"Myelosuppression, hepatitis, infection risk, increased malignancy (non-Hodgkin's lymphoma) in transplant patients",
+    ddi:"Allopurinol greatly increases azathioprine toxicity. Other immunosuppressants",
+    ci:"TPMT deficiency (risk of severe myelosuppression), severe liver disease, active infection" },
+
+  { class:"Anti-TNF biologics (DMARDs)", examples:"Infliximab, Adalimumab, Etanercept (anti-TNF); Rituximab (anti-CD20); IL-6 inhibitors; JAK inhibitors",
+    indication:"Rheumatoid arthritis (and other inflammatory conditions)",
+    moa:"Anti-TNF: neutralise TNFα, reducing cytokine cascade, leukocyte recruitment, angiogenesis, and MMP-mediated cartilage damage. Rituximab: binds CD20 on B cells → B cell apoptosis",
+    adr:"Increased infection risk. TB reactivation risk with anti-TNF (screen for latent TB before starting)",
+    ddi:"Caution with other immunosuppressants",
+    ci:"Screen for latent TB. TNFα essential for granuloma formation — anti-TNF therapy risks TB reactivation" },
+
+  { class:"Selective COX-2 inhibitors", examples:"Celecoxib, Etoricoxib",
+    indication:"Osteoarthritis, rheumatoid arthritis (longer-term pain and inflammation)",
+    moa:"Selectively inhibit COX-2, reducing inflammation without inhibiting COX-1 (homeostatic functions). Less GI ADRs than non-selective NSAIDs. However, inhibit PGI2 without antiplatelet effect → unopposed aggregation → thrombotic risk",
+    adr:"Less GI ADRs, renal ADRs similar to non-selective NSAIDs, thrombotic CVS risk",
+    ddi:"Bleeding or nephrotoxicity-increasing drugs",
+    ci:"High CVS risk patients (increased MI risk with longer-term use)" },
+
+  { class:"Paracetamol (non-NSAID, non-opioid analgesic)", examples:"Paracetamol",
+    indication:"Mild to moderate analgesia, antipyretic",
+    moa:"Primary MOA is COX-2 inhibition in the brain → reduced PGE2. Also increases serotonergic pathway activity and decreases excitatory pain relay. No peripheral anti-inflammatory effect (high peroxide levels in inflamed tissue block paracetamol-mediated COX inhibition)",
+    adr:"At therapeutic doses: very well tolerated. No platelet effect, minimal GI effects",
+    ddi:"Avoid other paracetamol-containing products (overdose risk)",
+    ci:"Heavy alcohol use, anything increasing hepatotoxicity risk" },
+
+  { class:"Opioid analgesics", examples:"Morphine, Codeine, Fentanyl, Tramadol, Buprenorphine, Diamorphine",
+    indication:"Moderate to severe pain, antitussive, dyspnoea, palliative care, anti-diarrhoeal",
+    moa:"Activate Gi-coupled opioid receptors (μ, κ, δ). Inhibit adenylyl cyclase, reduce presynaptic Ca²⁺ influx, increase postsynaptic K⁺ efflux → neuronal hyperpolarisation and reduced pain transmission. Codeine is a prodrug converted via CYP2D6",
+    adr:"Constipation, drowsiness, nausea (initial), respiratory depression, miosis, euphoria/dysphoria, urinary retention, itching",
+    ddi:"CNS depressants (AEDs, benzodiazepines, other opioids), drugs reducing gut motility, CYP450 significant",
+    ci:"Comatose patients, head injury/raised ICP, respiratory depression, paralytic ileus, acute asthma. Caution in pregnancy" },
+
+  { class:"LAMA — long-acting muscarinic antagonist", examples:"Tiotropium",
+    indication:"COPD management, asthma",
+    moa:"Blocks M3 muscarinic receptors on airway smooth muscle, preventing acetylcholine-mediated bronchoconstriction → bronchodilation",
+    adr:"Dry mouth, urinary retention, dry eyes (anticholinergic effects)",
+    ddi:"Beware cumulative anticholinergic burden in polypharmacy",
+    ci:"Caution in elderly (glaucoma, urinary retention), severe recent arrhythmia or MI within 6 months" },
+
+  { class:"B2 agonists (bronchodilators)", examples:"SABA: Salbutamol; LABA: Salmeterol, Formoterol",
+    indication:"Asthma (quick relief and maintenance), COPD, bronchospasm",
+    moa:"Bind β2 receptors on airway smooth muscle → increased cAMP → bronchial smooth muscle relaxation and bronchodilation. Also increase mucus clearance via cilia action",
+    adr:"Tachycardia, palpitations, anxiety, tremor, increased glycogenolysis in liver. LABA alone risks masking airway inflammation and near-fatal asthma",
+    ddi:"Beta blockers reduce effects (opposing actions). LABA should only be prescribed alongside ICS",
+    ci:"CVD (tachycardia may provoke angina). LABA only with ICS — do not use alone in asthma" },
+
+  { class:"Inhaled corticosteroids (ICS)", examples:"Beclometasone, Budesonide, Fluticasone",
+    indication:"Asthma management, COPD",
+    moa:"Reduce airway inflammation. High affinity for glucocorticoid receptor. Lipophilic with slow dissolution in bronchial fluid. Very low oral bioavailability — near complete first-pass hepatic metabolism. Reduce mucosal secretions and severe exacerbations/mortality",
+    adr:"Hoarse voice, oral candidiasis. At high doses, systemic effects possible",
+    ddi:"Strong CYP3A4 inhibitors increase steroid levels → risk of adrenal suppression",
+    ci:"Possible pneumonia risk in COPD at high doses" },
+
+  { class:"Leukotriene receptor antagonist (LTRA)", examples:"Montelukast",
+    indication:"Asthma (about 15% efficacy), allergic rhinitis, exercise-induced bronchoconstriction",
+    moa:"Blocks cysteinyl leukotriene receptor 1 (CysLT1) — a GPCR. Inhibits leukotrienes released by mast cells, reducing inflammation and bronchoconstriction. Oral administration",
+    adr:"Headache, GI disturbance, dry mouth, hyperactivity. Neuropsychiatric reactions — mood changes, sleep disturbance",
+    ddi:"No major drug interactions reported",
+    ci:"Hypersensitivity or allergy" },
+
+  { class:"Methylxanthines", examples:"Theophylline",
+    indication:"Poorly controlled asthma (oral add-on)",
+    moa:"Adenosine receptor antagonist and phosphodiesterase inhibitor → reduced bronchoconstriction. Narrow therapeutic index — plasma levels must be monitored",
+    adr:"Arrhythmias, potentially life-threatening at high levels",
+    ddi:"CYP450 inhibitors increase theophylline concentration (narrow therapeutic index — very dangerous)",
+    ci:"Cardiac arrhythmias, peptic ulcer disease, thyroid disorders, elderly" },
+
+  { class:"Proton pump inhibitors (PPIs)", examples:"Lansoprazole, Omeprazole",
+    indication:"GORD, peptic ulcers, prevention of NSAID-induced gastric ulcers",
+    moa:"Irreversibly inhibit H⁺/K⁺-ATPase in gastric parietal cells — targets the final step in acid production. Very significant reduction in acid secretion",
+    adr:"GI disturbance, abdominal pain, constipation, diarrhoea, headache, dizziness, drowsiness/confusion",
+    ddi:"Omeprazole inhibits CYP2C19 — reduces clopidogrel activation (use lansoprazole instead). PPIs increase warfarin and phenytoin effects",
+    ci:"Caution — can mask symptoms of gastro-oesophageal cancer. Osteoporosis risk (fractures)" },
+
+  { class:"H2 receptor antagonists", examples:"Ranitidine, Famotidine",
+    indication:"Peptic ulcers, GORD",
+    moa:"Inhibit H2 receptors, reducing histamine-mediated acid secretion. Only partial reduction (other pathways also activate the pump)",
+    adr:"Generally well tolerated, diarrhoea, headache",
+    ddi:"Few common DDIs; reduced exposure to some antivirals and kinase inhibitors",
+    ci:"Can mask gastro-oesophageal cancer. Renal impairment. Note: large-scale ranitidine recall due to carcinogenic contaminant" },
+
+  { class:"Alginates and antacids", examples:"Gaviscon (sodium alginate + antacids)",
+    indication:"GORD, peptic ulcers, dyspepsia, heartburn",
+    moa:"Antacids buffer stomach acid. Alginic acid forms a viscous foam raft over stomach contents, reducing reflux and protecting oesophagus",
+    adr:"Magnesium salts: diarrhoea. Aluminium salts: constipation",
+    ddi:"Can reduce absorption of many drugs — separate doses. Increased urine alkalinity raises aspirin excretion",
+    ci:"Na⁺/K⁺-containing preparations with renal failure; high-sucrose preparations in DM" },
+
+  { class:"Aminosalicylates (GI — 5-ASA)", examples:"Mesalazine",
+    indication:"First-line treatment of ulcerative colitis",
+    moa:"Enteric-coated tablets deliver 5-aminosalicylic acid topically to the colon. Inhibit leukotriene synthesis and other inflammatory products",
+    adr:"GI disturbance, nausea, dyspepsia, leukopenia (rare)",
+    ddi:"Enteric coating may break down faster in presence of PPIs (higher pH)",
+    ci:"Hypersensitivity to aspirin-like compounds" },
+
+  { class:"Muscarinic antagonists (anti-emetics)", examples:"Hyoscine hydrobromide",
+    indication:"Motion sickness, vestibular-induced vomiting",
+    moa:"Competitive blockade of muscarinic Ach receptors. Acts on vomiting centre and vestibular system",
+    adr:"Drowsiness, constipation, dizziness, dry mouth, visual problems, urinary disorders, confusion in elderly",
+    ddi:"Other antipsychotic medications",
+    ci:"Elderly/frail, glaucoma, intestinal obstruction" },
+
+  { class:"H1 receptor antagonists (antihistamines)", examples:"Sedating: Chlorphenamine, Cyclizine, Promethazine; Non-sedating: Cetirizine, Loratadine",
+    indication:"Nausea, vomiting, allergic rhinitis, urticaria",
+    moa:"Block H1 receptors. Acts centrally on vomiting centre and vestibular nuclei",
+    adr:"Sedation, anti-muscarinic effects (dry mouth, constipation, urinary retention, blurred vision)",
+    ddi:"CNS depressants (enhanced sedation), alcohol, caution with MAO inhibitors",
+    ci:"Epilepsy, glaucoma, urinary retention, elderly, young children" },
+
+  { class:"D2 receptor antagonists (anti-emetics)", examples:"Metoclopramide, Domperidone, Haloperidol",
+    indication:"Nausea and vomiting",
+    moa:"Metoclopramide: central dopamine antagonist (CTZ) + serotonin antagonist + peripheral cholinergic agonist. Has prokinetic properties",
+    adr:"Depression, diarrhoea, galactorrhoea, long QT, extrapyramidal effects (dystonia). MAX 5 DAYS for metoclopramide",
+    ddi:"CYP450 metabolised — any CYP interactors",
+    ci:"GI obstruction/perforation/haemorrhage, recent GI surgery, Parkinson's disease" },
+
+  { class:"NK-1 receptor antagonists (anti-emetics)", examples:"Aprepitant",
+    indication:"Chemotherapy-induced nausea and vomiting (especially delayed emesis), postoperative N/V",
+    moa:"Prevents substance P action at CTZ and peripheral nerves. Boosts 5-HT3 antagonist effects. Good for delayed chemotherapy-induced emesis",
+    adr:"Constipation, headache, reduced appetite",
+    ddi:"Primarily CYP3A4 metabolised — inhibitors/inducers significantly affect levels",
+    ci:"Acute porphyrias" },
+
+  { class:"5-HT3 antagonists (anti-emetics)", examples:"Ondansetron",
+    indication:"Chemotherapy-related N/V, radiation therapy N/V, postoperative N/V",
+    moa:"Peripherally: reduces GI motility and secretions by antagonising serotonin from enterochromaffin cells. Centrally: inhibits chemoreceptor trigger zone (CTZ)",
+    adr:"Constipation, headache, long QT syndrome, extrapyramidal effects (rare)",
+    ddi:"Serotonergic drugs (serotonin syndrome risk). CYP450 inhibitors/inducers",
+    ci:"Subacute intestinal obstruction, long QT susceptibility, first trimester of pregnancy" },
+
+  { class:"Nitrofurantoin (UTI antibiotic)", examples:"Nitrofurantoin",
+    indication:"Lower UTI, UTI prophylaxis",
+    moa:"Poorly understood — affects protein synthesis. Up to 50% of oral dose excreted unchanged in urine (achieves high urinary concentration). Bacteriostatic; bactericidal at high concentrations",
+    adr:"Urine discolouration, pulmonary fibrosis, hepatic disorders, peripheral neuropathy, haematological effects",
+    ddi:"Anticoagulants, antacids, certain antibiotics",
+    ci:"Avoid in late pregnancy and neonates. Caution with fluoroquinolones, renal impairment" },
+
+  { class:"Trimethoprim (antifolate antibiotic)", examples:"Trimethoprim",
+    indication:"Lower UTI, UTI prophylaxis, some other infections",
+    moa:"Folate antagonist — inhibits bacterial dihydrofolate reductase, which is responsible for producing tetrahydrofolate needed for bacterial nucleic acid and protein synthesis. Bacteriostatic",
+    adr:"GI disturbance, rash, hypersensitivity, bone marrow suppression (anaemia, leukopenia), nephrotoxicity, hepatotoxicity",
+    ddi:"Enhances methotrexate toxicity; risk with other folate antagonists",
+    ci:"Risk of teratogenicity in first trimester — AVOID IN PREGNANCY" },
+
+  { class:"Aminoglycosides", examples:"Gentamicin, Streptomycin, Tobramycin",
+    indication:"Sepsis, otitis externa, meningitis, biliary tract infection, pneumonia, prostatitis",
+    moa:"Inhibit protein synthesis by binding to 30S subunit of bacterial ribosome",
+    adr:"Nephrotoxicity, ototoxicity",
+    ddi:"Nephrotoxic drugs (additive), loop diuretics (increased ototoxicity). Synergistic with beta-lactam antibiotics",
+    ci:"Renal impairment, hypersensitivity, concurrent nephrotoxic/ototoxic drugs" },
+
+  { class:"Macrolides", examples:"Azithromycin, Clarithromycin, Erythromycin",
+    indication:"Respiratory infections, skin infections, STIs, atypical pathogens (Mycoplasma, Chlamydia). Often used in penicillin-allergy",
+    moa:"Inhibit protein synthesis by binding to 50S subunit of bacterial ribosome",
+    adr:"GI disturbance, QT prolongation (uncommon)",
+    ddi:"Clarithromycin inhibits CYP3A4 — raises atorvastatin levels. Withhold statin during macrolide course",
+    ci:"Hypersensitivity to macrolides" },
+
+  { class:"Aciclovir (antiviral)", examples:"Aciclovir",
+    indication:"HSV (encephalitis, genital herpes, cold sores), VZV (chickenpox, shingles, prevention in immunocompromised)",
+    moa:"Viral thymidine kinase converts aciclovir → aciclovir monophosphate. Host kinases convert to aciclovir triphosphate — potent inhibitor of viral DNA polymerase. Monophosphate form also incorporates into viral DNA, causing chain termination",
+    adr:"Headache, dizziness, N/V, fatigue",
+    ddi:"Drugs increasing nephrotoxicity risk; some AEDs (e.g. phenytoin)",
+    ci:"Hypersensitivity to aciclovir, caution in renal impairment" },
+
+  { class:"Carbamazepine (sodium channel blocker AED)", examples:"Carbamazepine",
+    indication:"Epilepsy (most types), trigeminal neuralgia",
+    moa:"Use-dependent blockade of voltage-gated Na⁺ channels → reduced Ca²⁺ influx and glutamate release → inhibition of action potential propagation. Autoinduces its own metabolism (CYP enzymes) so half-life reduces over time",
+    adr:"Dizziness, fatigue, skin rash, Stevens-Johnson Syndrome, eosinophilia, leukopenia",
+    ddi:"Strong CYP inducer — reduces COCP efficacy, increases warfarin metabolism, complex AED interactions",
+    ci:"Teratogenic, bone marrow depression, acute porphyria, cardiac disease, HLA-B*1502 allele (SJS risk)" },
+
+  { class:"Phenytoin (zero-order kinetics AED)", examples:"Phenytoin",
+    indication:"Epilepsy (2nd line), status epilepticus (2nd line)",
+    moa:"Use-dependent Na⁺ channel blockade — stabilises neuronal membranes, decreases repetitive firing, increases GABA activity. Zero-order kinetics at therapeutic doses (saturable metabolism — small dose increase causes large plasma level rise)",
+    adr:"Dizziness, skin rash, Stevens-Johnson Syndrome, visual disturbance, gingival hyperplasia, arrhythmia risk with IV",
+    ddi:"CYP inducer — reduces plasma levels of COCP, antibiotics, other AEDs. Zero-order kinetics: monitor plasma concentrations carefully",
+    ci:"Teratogenic, bone marrow depression, acute porphyria, HLA-B*1502 allele" },
+
+  { class:"Sodium valproate (anticonvulsant)", examples:"Sodium valproate",
+    indication:"Most types of epilepsy, bipolar disorder",
+    moa:"Multiple sites of action: increases GABA synthesis, weak Na⁺ blockade, inhibition of glutamate release, modulation of calcium channels",
+    adr:"Hepatotoxicity, appetite stimulation, alopecia, thrombocytopenia, male infertility",
+    ddi:"Increases levels of lamotrigine and warfarin. CYP inducers decrease valproate; CYP inhibitors (clarithromycin) increase it",
+    ci:"Teratogenic — avoid in pregnancy unless in pregnancy prevention programme. No one under 55 will be prescribed unless 2 specialists agree" },
+
+  { class:"Levetiracetam (pyrrolidine anticonvulsant)", examples:"Levetiracetam",
+    indication:"Focal seizures, secondary generalisation, status epilepticus (2nd line)",
+    moa:"Binds synaptic vesicle protein 2A (SV2A), causing decreased synchronised burst firing without affecting neuronal excitability. Modulates neurotransmitter release",
+    adr:"Anxiety, drowsiness, dizziness, behavioural changes",
+    ddi:"CNS depressants. Rarely prolongs QT interval",
+    ci:"One of the safer options in pregnancy (monitor). Generally well tolerated" },
+
+  { class:"Lamotrigine (sodium and calcium ion channel blocker AED)", examples:"Lamotrigine",
+    indication:"Focal seizures, generalised seizures, bipolar disorder (maintenance)",
+    moa:"Blocks voltage-gated sodium channels → decreases glutamate release → reduced neuronal excitation (acts on pyramidal neurones)",
+    adr:"Aggression, agitation, hypersensitivity reactions (like carbamazepine)",
+    ddi:"Sodium valproate increases lamotrigine levels. Carbamazepine/phenytoin/COCP decrease lamotrigine levels",
+    ci:"Previous hypersensitivity. Phase 2 metabolism — long half-life, caution with liver issues" },
+
+  { class:"Benzodiazepines", examples:"Diazepam, Lorazepam, Midazolam",
+    indication:"Anxiety, sedation, panic attacks, muscle spasms, status epilepticus (IV lorazepam, buccal midazolam, PR diazepam)",
+    moa:"Positive allosteric modulators at GABA-A receptors, increasing Cl⁻ influx and causing postsynaptic hyperpolarisation. Midazolam: shorter acting. Diazepam: longer acting with active metabolites. Lorazepam: phase 2 metabolism (safer in hepatic disease)",
+    adr:"Ataxia, depression, drowsiness, hypotension, muscle weakness",
+    ddi:"Other CNS depressants (additive sedation). Alcohol",
+    ci:"Respiratory depression at high doses" }
+];
+
+const CATEGORY_KEYS = {
+  all: ['moa','indication','adr','ddi','ci','examples'],
+  moa: ['moa'],
+  indication: ['indication'],
+  adr: ['adr'],
+  ddi: ['ddi'],
+  ci: ['ci'],
+  examples: ['examples']
+};
+
+const CAT_LABELS = {
+  moa: 'Mechanism of action',
+  indication: 'Indications',
+  adr: 'Adverse drug reactions',
+  ddi: 'Drug interactions',
+  ci: 'Contraindications',
+  examples: 'Drug examples'
+};
+
+let mode = 'quiz';
+let category = 'all';
+let score = 0, streak = 0, qNum = 0;
+let questions = [];
+let currentQ = 0;
+let answered = false;
+let fcIndex = 0;
+let fcFlipped = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuestions() {
+  const catKeys = CATEGORY_KEYS[category];
+  const qs = [];
+  DRUGS.forEach(d => {
+    catKeys.forEach(key => {
+      const catLabel = CAT_LABELS[key];
+      if (key === 'examples') {
+        qs.push({ type: 'quiz', drug: d, key,
+          question: `Which of the following is/are drug examples for <b>${d.class}</b>?`,
+          answer: d.examples });
+      } else if (key === 'moa') {
+        qs.push({ type: 'quiz', drug: d, key,
+          question: `What is the mechanism of action of <b>${d.class}</b>?`,
+          answer: d.moa });
+      } else if (key === 'indication') {
+        qs.push({ type: 'quiz', drug: d, key,
+          question: `What are the main indications for <b>${d.class}</b>?`,
+          answer: d.indication });
+      } else if (key === 'adr') {
+        qs.push({ type: 'quiz', drug: d, key,
+          question: `What are the main adverse drug reactions (side effects) of <b>${d.class}</b>?`,
+          answer: d.adr });
+      } else if (key === 'ddi') {
+        qs.push({ type: 'quiz', drug: d, key,
+          question: `What are the key drug-drug interactions to know for <b>${d.class}</b>?`,
+          answer: d.ddi });
+      } else if (key === 'ci') {
+        qs.push({ type: 'quiz', drug: d, key,
+          question: `What are the contraindications for <b>${d.class}</b>?`,
+          answer: d.ci });
+      }
+    });
+  });
+  return shuffle(qs);
+}
+
+function getWrongOptions(correct, key) {
+  const others = DRUGS.map(d => d[key]).filter(v => v && v !== correct);
+  return shuffle(others).slice(0, 3);
+}
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  restart();
+}
+
+function setCat(c, el) {
+  category = c;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  restart();
+}
+
+function restart() {
+  score = 0; streak = 0; qNum = 0; currentQ = 0; answered = false;
+  fcIndex = 0; fcFlipped = false;
+  questions = buildQuestions();
+  updateStats();
+  document.getElementById('qtot').textContent = Math.min(questions.length, 30);
+  render();
+}
+
+function updateStats() {
+  document.getElementById('score').textContent = score;
+  document.getElementById('streak').textContent = streak;
+  document.getElementById('qnum').textContent = qNum;
+  document.getElementById('qtot').textContent = Math.min(questions.length, 30);
+  const pct = questions.length ? Math.min(qNum / Math.min(questions.length, 30) * 100, 100) : 0;
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+function render() {
+  const g = document.getElementById('game');
+  if (mode === 'quiz') renderQuiz(g);
+  else if (mode === 'flash') renderFlash(g);
+  else renderType(g);
+}
+
+function renderQuiz(g) {
+  if (currentQ >= 30 || currentQ >= questions.length) { renderResults(g); return; }
+  const q = questions[currentQ];
+  const catKeys = CATEGORY_KEYS[category];
+  const activeKeys = catKeys.includes(q.key) ? [q.key] : catKeys;
+  const wrongKey = q.key;
+  const wrongs = getWrongOptions(q.answer, wrongKey);
+  const options = shuffle([q.answer, ...wrongs]);
+
+  g.innerHTML = `
+    <div class="card">
+      <div class="q-meta">
+        <span class="cat-dot"></span>
+        ${q.drug.class} &mdash; ${CAT_LABELS[q.key]}
+      </div>
+      <div class="q-text">${q.question}</div>
+      <div class="options" id="opts">
+        ${options.map((o, i) => `
+          <button class="opt-btn" onclick="selectOption(this, ${JSON.stringify(o) === JSON.stringify(q.answer)}, '${encodeURIComponent(q.answer)}', '${encodeURIComponent(o)}')">
+            <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+            <span>${o}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="nextbtn" onclick="nextQ()">Next question &rarr;</button>
+    </div>`;
+}
+
+function selectOption(btn, isCorrect, answerEnc, choiceEnc) {
+  if (answered) return;
+  answered = true;
+  const answer = decodeURIComponent(answerEnc);
+  const choice = decodeURIComponent(choiceEnc);
+  const fb = document.getElementById('feedback');
+  const allBtns = document.querySelectorAll('.opt-btn');
+
+  allBtns.forEach(b => {
+    b.disabled = true;
+    const txt = b.querySelector('span:last-child').textContent;
+    if (txt === answer) b.classList.add(isCorrect && txt === choice ? 'correct' : 'reveal');
+  });
+
+  if (isCorrect) {
+    btn.classList.remove('reveal');
+    btn.classList.add('correct');
+    score++;
+    streak++;
+    fb.textContent = '✓ Correct!';
+    fb.className = 'feedback correct show';
+    const sc = document.getElementById('streak');
+    sc.classList.add('streak-pop');
+    setTimeout(() => sc.classList.remove('streak-pop'), 300);
+  } else {
+    btn.classList.add('wrong');
+    streak = 0;
+    fb.innerHTML = `✗ Incorrect. The correct answer is: <strong>${answer}</strong>`;
+    fb.className = 'feedback wrong show';
+  }
+
+  qNum++;
+  updateStats();
+  document.getElementById('nextbtn').classList.add('show');
+}
+
+function nextQ() {
+  currentQ++;
+  answered = false;
+  render();
+}
+
+function renderFlash(g) {
+  if (fcIndex >= questions.length) { renderResults(g); return; }
+  const q = questions[fcIndex];
+  document.getElementById('qtot').textContent = questions.length;
+
+  g.innerHTML = `
+    <div class="flashcard-wrap" onclick="flipCard()">
+      <div class="flashcard-inner" id="fcinner">
+        <div class="fc-face fc-front">
+          <div class="fc-label">${q.drug.class}</div>
+          <div class="fc-main">${CAT_LABELS[q.key]}</div>
+          <div class="fc-hint">Tap to reveal answer</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-label">${CAT_LABELS[q.key]}</div>
+          <div class="fc-back-text">${q.answer}</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-nav" id="fcnav" style="display:none">
+      <button class="fc-nav-btn knew" onclick="fcNext(true)">Got it ✓</button>
+      <button class="fc-nav-btn didnt" onclick="fcNext(false)">Review again ✗</button>
+    </div>
+    <div class="fc-nav">
+      <button class="fc-nav-btn" onclick="fcSkip()">Skip &rarr;</button>
+    </div>`;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  const inner = document.getElementById('fcinner');
+  if (inner) {
+    inner.classList.toggle('flipped', fcFlipped);
+    document.getElementById('fcnav').style.display = fcFlipped ? 'flex' : 'none';
+  }
+}
+
+function fcNext(knew) {
+  if (knew) { score++; streak++; } else { streak = 0; }
+  qNum++;
+  fcIndex++;
+  fcFlipped = false;
+  updateStats();
+  render();
+}
+
+function fcSkip() {
+  fcIndex++;
+  fcFlipped = false;
+  updateStats();
+  render();
+}
+
+function renderType(g) {
+  if (currentQ >= 30 || currentQ >= questions.length) { renderResults(g); return; }
+  const q = questions[currentQ];
+
+  g.innerHTML = `
+    <div class="card">
+      <div class="q-meta">
+        <span class="cat-dot"></span>
+        ${q.drug.class} &mdash; ${CAT_LABELS[q.key]}
+      </div>
+      <div class="q-text">${q.question}</div>
+      <div class="type-input-wrap">
+        <input class="type-input" type="text" id="typeinput" placeholder="Type your answer…" onkeydown="if(event.key==='Enter')checkType()">
+        <button class="submit-btn" onclick="checkType()">Check</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="nextbtn" onclick="nextQ()">Next question &rarr;</button>
+    </div>`;
+
+  setTimeout(() => { const el = document.getElementById('typeinput'); if (el) el.focus(); }, 50);
+}
+
+function checkType() {
+  if (answered) return;
+  const input = document.getElementById('typeinput');
+  const val = input.value.trim().toLowerCase();
+  if (!val) return;
+  answered = true;
+  const q = questions[currentQ];
+  const answer = q.answer.toLowerCase();
+  const keywords = answer.split(/[\s,\.;\/\-\(\)]+/).filter(w => w.length > 4);
+  const hits = keywords.filter(kw => val.includes(kw)).length;
+  const correct = hits >= Math.max(1, Math.floor(keywords.length * 0.25));
+  const fb = document.getElementById('feedback');
+
+  input.disabled = true;
+  if (correct) {
+    input.classList.add('correct-input');
+    score++;
+    streak++;
+    fb.innerHTML = `✓ Good! Full answer: <em>${q.answer}</em>`;
+    fb.className = 'feedback correct show';
+    const sc = document.getElementById('streak');
+    sc.classList.add('streak-pop');
+    setTimeout(() => sc.classList.remove('streak-pop'), 300);
+  } else {
+    input.classList.add('wrong-input');
+    streak = 0;
+    fb.innerHTML = `✗ Not quite. Answer: <em>${q.answer}</em>`;
+    fb.className = 'feedback wrong show';
+  }
+  qNum++;
+  updateStats();
+  document.getElementById('nextbtn').classList.add('show');
+}
+
+function renderResults(g) {
+  const total = qNum;
+  const pct = total ? Math.round(score / total * 100) : 0;
+  const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : pct >= 40 ? '📚' : '💪';
+  const msg = pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good effort!' : pct >= 40 ? 'Keep revising!' : 'Keep going!';
+  g.innerHTML = `
+    <div class="card results">
+      <div class="results-emoji">${emoji}</div>
+      <div class="results-score">${pct}%</div>
+      <div class="results-label">${msg} You scored ${score} out of ${total}</div>
+      <div class="results-grid">
+        <div class="rg-cell"><div class="rg-num green">${score}</div><div class="rg-lbl">Correct</div></div>
+        <div class="rg-cell"><div class="rg-num red">${total - score}</div><div class="rg-lbl">Incorrect</div></div>
+        <div class="rg-cell"><div class="rg-num purple">${pct}%</div><div class="rg-lbl">Score</div></div>
+      </div>
+      <button class="restart-btn" onclick="restart()">Play again</button>
+    </div>`;
+  document.getElementById('progress').style.width = '100%';
+}
+
+restart();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
